@@ -1,0 +1,10 @@
+# Output Images Directory
+
+This directory stores screenshots and processed images from the fish detection system.
+
+Images are automatically saved here when pressing 's' during detection or using batch processing.
+
+Example outputs:
+- `screenshot_20251004_123456.jpg`
+- `detected_fish_001.jpg` 
+- `aquatic_life_analysis.png`

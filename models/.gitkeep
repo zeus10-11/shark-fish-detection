@@ -1,0 +1,15 @@
+# Models Directory
+
+This directory contains YOLOv8 model files for fish detection.
+
+## Default Models
+- `yolov8n.pt` - YOLOv8 Nano (fastest)
+- `yolov8s.pt` - YOLOv8 Small 
+- `yolov8m.pt` - YOLOv8 Medium
+- `yolov8l.pt` - YOLOv8 Large
+- `yolov8x.pt` - YOLOv8 Extra Large (most accurate)
+
+## Custom Models
+Place any custom-trained fish detection models here.
+
+Note: Model files are automatically downloaded on first use.

@@ -1,0 +1,114 @@
+# Shark & Predatory Fish Detection Configuration
+
+# Model settings
+model:
+  path: "models/yolov8n.pt"          # Path to YOLOv8 model
+  confidence_threshold: 0.15         # VERY LOW for aquatic detection (was 0.25)
+  iou_threshold: 0.3                 # Lower IoU for more detections
+  device: "auto"                     # Device: 'auto', 'cpu', 'cuda:0', etc.
+  half_precision: false              # Use FP16 for faster inference (requires CUDA)
+
+# Detection settings
+detection:
+  target_species:                    # Aquatic life and fish-related objects
+    - "bird"                         # Seabirds, pelicans (marine birds)
+    - "boat"                         # Marine vessels
+    - "surfboard"                    # Water sports equipment
+    - "sports ball"                  # Round fish-like shapes for testing
+    - "frisbee"                      # Flat fish-like shapes
+    - "banana"                       # Fish-like elongated shape (for testing)
+    - "hot dog"                      # Fish-like elongated shape (for testing)
+    - "bottle"                       # Elongated aquatic-like shapes
+    - "bowl"                         # Fish body-like shapes
+  
+  track_objects: true                # Enable object tracking
+  max_age: 30                        # Max frames to keep a track alive
+  min_hits: 3                        # Min detections before confirming a track
+
+# Video processing settings
+video:
+  input_size: [640, 640]             # Input resolution [width, height]
+  fps: 30                            # Target FPS for camera input
+  codec: "mp4v"                      # Video codec for output
+  quality: 90                        # Video quality (0-100)
+
+# Display settings
+display:
+  show_confidence: true              # Show confidence scores
+  show_count: true                   # Show fish count
+  show_fps: true                     # Show FPS counter
+  line_thickness: 2                  # Bounding box line thickness
+  font_scale: 0.6                    # Text font scale
+  
+  # Colors for different prey species (BGR format)
+  colors:
+    # Small schooling prey fish (blues and cyans)
+    sardine: [255, 255, 0]           # Cyan - small schooling fish
+    anchovy: [255, 200, 0]           # Light blue - small bait fish
+    herring: [255, 150, 0]           # Sky blue - schooling fish
+    mackerel: [200, 255, 0]          # Yellow-green - common prey
+    
+    # Medium pelagic prey (greens)
+    tuna: [0, 255, 0]                # Green - large pelagic
+    bonito: [0, 200, 100]            # Dark green - tuna family
+    skipjack: [0, 255, 100]          # Light green - small tuna
+    yellowtail: [0, 255, 200]        # Yellow-green - fast swimmer
+    mahi mahi: [50, 255, 255]        # Gold - dolphinfish
+    
+    # Reef and bottom prey (oranges and reds)
+    snapper: [0, 165, 255]           # Orange - reef fish
+    grouper: [0, 100, 255]           # Red-orange - large reef fish
+    sea bass: [0, 50, 200]           # Dark red - bottom dweller
+    
+    # Large prey and predators (reds and magentas)
+    salmon: [128, 0, 255]            # Purple - migratory fish
+    barracuda: [255, 0, 255]         # Magenta - predatory fish
+    
+    # Marine mammal prey (browns)
+    seal: [42, 42, 165]              # Brown - marine mammal
+    sea lion: [42, 42, 200]          # Light brown - large mammal
+    
+    # Cartilaginous prey (grays)
+    ray: [128, 128, 128]             # Gray - bottom ray
+    skate: [100, 100, 100]           # Dark gray - small ray
+    
+    # Cephalopod prey (whites and purples)
+    squid: [200, 200, 255]           # Light purple - cephalopod
+    octopus: [150, 150, 255]         # Purple - cephalopod
+    
+    # Generic and unknown
+    fish: [255, 255, 255]            # White - generic fish
+
+# Output settings
+output:
+  save_video: false                  # Save processed video by default
+  save_images: false                 # Save screenshots
+  output_dir: "output"               # Base output directory
+  video_dir: "output/videos"         # Video output directory
+  image_dir: "output/images"         # Image output directory
+
+# Advanced settings
+advanced:
+  batch_size: 1                      # Inference batch size
+  workers: 1                         # Number of worker processes
+  memory_limit: "4GB"                # Memory limit for processing
+  
+  # Preprocessing
+  normalize: true                    # Normalize input images
+  augment: false                     # Use test-time augmentation
+  
+  # Postprocessing
+  multi_label: false                 # Enable multi-label classification
+  agnostic_nms: false                # Class-agnostic NMS
+
+# Logging settings
+logging:
+  level: "INFO"                      # Log level: DEBUG, INFO, WARNING, ERROR
+  file: "logs/detection.log"         # Log file path
+  console: true                      # Enable console logging
+
+# Performance monitoring
+monitoring:
+  enable_profiling: false            # Enable performance profiling
+  save_metrics: false                # Save performance metrics
+  metrics_file: "logs/metrics.json"  # Metrics output file

@@ -1,0 +1,10 @@
+# Output Videos Directory
+
+This directory stores processed video outputs from the fish detection system.
+
+Videos are automatically saved here when using the `--save` option.
+
+Example outputs:
+- `camera_20251004_123456.mp4`
+- `processed_underwater_footage.mp4`
+- `shark_detection_session.mp4`
